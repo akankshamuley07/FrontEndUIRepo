@@ -1,0 +1,15 @@
+.dashboard {
+  padding: 20px;
+}
+
+.dashboard h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: rgb(56, 183, 56);
+}
+.dashboard p{
+  text-align: center;
+  color: black;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+

@@ -1,0 +1,74 @@
+<button mat-raised-button color="primary" class="add-plan-button" (click)="openAddPlanDialog()">
+  <mat-icon>add</mat-icon>
+  Add Plan
+</button>
+<hr>
+
+<ng-template #addPlanDialog>
+  <h2 mat-dialog-title>{{ isEditMode ? 'Edit Plan' : 'Add Plan' }}</h2>
+  <mat-dialog-content>
+    <form [formGroup]="planForm" class="plan-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Plan Name</mat-label>
+        <input matInput formControlName="planName" required>
+        <mat-error *ngIf="planForm.get('planName')?.hasError('required')">
+          Plan Name is required
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Price</mat-label>
+        <input matInput type="number" formControlName="price" required>
+        <mat-error *ngIf="planForm.get('price')?.hasError('required')">
+          Price is required
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Location</mat-label>
+        <input matInput formControlName="location" required>
+        <mat-error *ngIf="planForm.get('location')?.hasError('required')">
+          Location is required
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" required></textarea>
+        <mat-error *ngIf="planForm.get('description')?.hasError('required')">
+          Description is required
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="date" [matDatepickerFilter]="dateFilter" required>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="planForm.get('date')?.hasError('required')">
+          Date is required
+        </mat-error>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()">{{ isEditMode ? 'Edit Plan' : 'Add Plan' }}</button>
+  </mat-dialog-actions>
+</ng-template>
+
+<div class="plans-container">
+  <mat-card *ngFor="let plan of plans" class="plan-card">
+    <mat-card-content>
+      <p><strong>Plan Name:</strong>{{ plan.planName }}</p>
+      <p><strong>Location:</strong>{{ plan.location }}</p>
+      <p><strong>Description:</strong> {{ plan.description }}</p>
+      <p><strong>Price:</strong> {{ plan?.price | currency }}</p>
+      <p><strong>Date:</strong> {{ plan.date | date }}</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-icon-button class="edit-icon" (click)="editPlan(plan)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button class="delete-icon" (click)="deletePlan(plan.planId)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

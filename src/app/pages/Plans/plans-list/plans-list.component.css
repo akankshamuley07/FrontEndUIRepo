@@ -1,0 +1,103 @@
+.plan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+mat-dialog-content {
+  padding: 24px;
+  min-width: 500px; /* Adjust this value to make the dialog wider */
+}
+
+mat-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 24px;
+}
+
+mat-dialog-title {
+  background-color: #529443;
+  color: white;
+  padding: 16px 24px;
+  margin: -24px -24px 0;
+}
+
+mat-dialog-actions button {
+  margin-left: 8px;
+}
+
+button[mat-raised-button] {
+  background-color: #529443;
+  color: white;
+}
+
+button[mat-raised-button]:hover {
+  background-color: #529443;
+}
+
+.plans-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.plan-card {
+  width: 300px;
+  height: 250px; /* Set a fixed height */
+  color: #000000;
+  background-color: #b0dfb7;
+}
+
+.plan-card mat-card-content {
+  display: flex;
+  flex-direction:column-reverse;
+  justify-content: space-around;
+  height: 70%;
+}
+
+mat-card {
+  margin: 16px;
+}
+
+mat-card-header {
+  background-color: #f5f5f5;
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+button[mat-button] {
+  margin: 0 8px;
+}
+
+.edit-icon{
+  background-color: rgb(62, 177, 62);
+  border-radius: 50%;
+  color: white;
+}
+
+.delete-icon {
+  background-color: rgb(177, 62, 62);
+  border-radius: 50%;
+  color: white;
+}
+
+.edit-icon mat-icon, .delete-icon mat-icon {
+  color: white;
+}
+.add-plan-button {
+  margin-top: 20px; /* Adjust this value to move the button further down */
+  display: flex;
+  align-items: center;
+}
+
+.add-plan-button mat-icon {
+  margin-right: 8px; /* Space between the icon and the text */
+}

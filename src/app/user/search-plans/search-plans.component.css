@@ -1,0 +1,193 @@
+.search{
+  margin-left: 2%;
+  margin-right: 2%;
+}
+.header-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+
+}
+  
+.header-container h1 {
+    margin-top: 20px;
+    margin-right: 50px;
+    font-size: 24px;
+    color: #54c463;
+}
+  
+.segmented-control {
+    display: block;
+}
+
+  
+.segmented-option {
+    flex: 2;
+    text-align: center;
+    padding: 5px 40px;
+    cursor: pointer;
+    border: 1px solid #54c463;
+    color: #54c463;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+  
+.segmented-option:first-child {
+    border-right: none;
+    border-radius: 5px 0 0 5px;
+}
+  
+.segmented-option:last-child {
+    border-left: none;
+    border-radius: 0 5px 5px 0;
+}
+  
+.segmented-option input {
+    display: none;
+}
+  
+.segmented-option span {
+    display: block;
+}
+  
+.segmented-option.active {
+    background-color: #54c463;
+    color: white;
+}
+  
+.content-container {
+    text-align: left;
+}
+
+  
+h2 {
+    color: #84be66;
+}
+  
+.input-fields {
+  display: flex;
+  gap: 16px; /* Adjust the gap value as needed */
+  width: 100%; /* Adjusted to accommodate more input fields */
+}
+ 
+.clearable {
+    position: relative;
+  }
+  
+  .clearable mat-icon-button {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .results-container {
+    margin-top: 20px;
+  }
+  
+  .card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .plan-card {
+    width: 350px;
+    color: #000000;
+    background-color: #b0dfb7;
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  /* Dialog box styles */
+.dialog-container {
+    padding: 20px;
+  }
+  
+  .dialog-container h1 {
+    font-size: 24px;
+    color: #7ec46a;
+    margin-bottom: 20px;
+  }
+  
+  .dialog-container .mat-form-field {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  
+  .dialog-container .mat-checkbox {
+    margin-bottom: 20px;
+  }
+  
+  .dialog-container .mat-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .dialog-container .mat-dialog-actions button {
+    margin-left: 10px;
+  }
+/* Button Styles */
+.cancel-button {
+    background-color: transparent; /* Transparent background */
+    color: #28a745; /* Green text */
+    border: 2px solid #28a745; /* Green border */
+}
+
+.subscribe-button {
+    background-color: #4CAF50; /* Green for Submit */
+    color: white;
+  }
+
+/* Optional: Add hover effects for buttons */
+.cancel-button:hover {
+  background-color: rgb(169, 220, 125);
+}
+
+.subscribe-button:hover {
+  background-color: rgb(47, 161, 47);
+}
+.dialog-actions {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  /* Search Button */
+  .search-button-container{
+    display: flex;
+    gap: 25px;
+  }
+.search-button {
+  margin-top: 15px;
+    background-color: rgb(119, 215, 119);
+    color: rgb(255, 255, 255);
+  }
+  
+  .search-button:hover {
+    background-color: rgb(39, 180, 39);
+  }
+
+  .clear-button{
+    margin-top: 15px;
+    background-color: transparent; /* Transparent background */
+    color: #28a745; /* Green text */
+    border: 2px solid #28a745; /* Green border */
+
+  }
+  .unSubscribe-button{
+    background-color: transparent; /* Transparent background */
+    color: #28a745; /* Green text */
+    border: 2px solid #28a745; /* Green border */
+  }
+  .existing-price-row{
+    display:block;
+    align-items: center;
+
+  }
+  .action-row {
+    display: flex;
+    justify-content: space-between;
+  }
+  

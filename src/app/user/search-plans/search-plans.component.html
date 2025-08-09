@@ -1,0 +1,167 @@
+<div class="search ">
+  <div class="header-container">
+    <h1>Search Plans</h1>
+   
+    <div class="segmented-control">
+      <label class="segmented-option" [class.active]="selectedOption === 'new'">
+        <input type="radio" name="searchOption" value="new" [(ngModel)]="selectedOption" (change)="setOption('new')">
+        <span>New Plans</span>
+      </label>
+      <label class="segmented-option" [class.active]="selectedOption === 'existing'">
+        <input type="radio" name="searchOption" value="existing" [(ngModel)]="selectedOption"
+          (change)="setOption('existing')">
+        <span>Existing Plans</span>
+      </label>
+    </div>
+    
+  </div>
+
+  <!-- Add the input fields here in one row -->
+  <div class="input-fields" >
+    <mat-form-field appearance="outline" class="clearable">
+      <mat-label>Location</mat-label>
+      <input matInput placeholder="Enter location" [formControl]="location">
+      <button mat-icon-button *ngIf="location.value" matSuffix (click)="location.setValue('')">
+        <mat-icon (click)="clearFields()">clear</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="clearable">
+      <mat-label>Plans</mat-label>
+      <mat-select [(value)]="selectedPlan">
+        <mat-option *ngFor="let plan of plan" [value]="plan.planName">{{ plan.planName }}</mat-option>
+      </mat-select>
+      <button mat-icon-button *ngIf="selectedPlan" matSuffix (click)="selectedPlan=''">
+        <mat-icon>clear</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <div class="search-button-container">
+      <button mat-button class="search-button" (click)="searchPlans()">Search</button>
+      <button mat-button class="clear-button" (click)="clearFields()">Clear</button>
+    </div>
+
+    <div class="usageDetails">
+      <button mat-button class="search-button" (click)="usagePage()">Usage Details</button>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <div class="content-container" *ngIf="!searchPerformed">
+    <div *ngIf="selectedOption === 'new'" class="content">
+      <h2>New Plans</h2>
+      <div class="results-container" *ngIf="plans.length > 0">
+        <div class="card-container">
+          <mat-card *ngFor="let plan of plans" class="plan-card">
+            <mat-card-content>
+              <p><strong>Plan Name:</strong> {{ plan?.planName }}</p>
+              <p><strong>Location:</strong> {{ plan?.location }}</p>
+              <p><strong>Description:</strong> {{ plan?.description }}</p>
+              <div class="price-row">
+                <p><strong>Price:</strong> {{ plan?.price | currency }}</p>
+                <button mat-icon-button (click)="openSubscribeDialog(plan)">
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+      <div *ngIf="plans.length === 0">
+        <p>No new plans available.</p>
+      </div>
+    </div>
+
+    <div *ngIf="selectedOption === 'existing'" class="content">
+      <h2>Existing Plans</h2>
+      <div class="results-container" *ngIf="userPlans.length > 0">
+        <div class="card-container">
+          <mat-card *ngFor="let userPlan of userPlans" class="plan-card">
+            <mat-card-content>
+              <p><strong>Plan Name:</strong> {{ userPlan.plans?.planName }}</p>
+              <p><strong>Location:</strong> {{ userPlan.plans?.location }}</p>
+              <p><strong>Description:</strong> {{ userPlan.plans?.description }}</p>
+              <div class="existing-price-row">
+                <p><strong>Price:</strong> {{ userPlan.plans?.price | currency }}</p>
+                <div class="action-row">
+                  <button mat-button class="unSubscribe-button"
+                    (click)="userPlan.userPlanId ? unsubscribePlan(userPlan.userPlanId) : null">
+                    Unsubscribe
+                  </button>
+                  <button mat-button class="unSubscribe-button"
+                    (click)="userPlan.userPlanId ? generateBill(userPlan.userPlanId) : null">
+                    Generate Bill
+                  </button>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+      <div *ngIf="userPlans.length === 0">
+        <p>No existing plans available.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-container" *ngIf="searchPerformed && searchResults.length > 0">
+    <h2>Search Results</h2>
+    <div class="card-container">
+      <mat-card *ngFor="let plan of searchResults" class="plan-card">
+        <mat-card-content>
+          <p><strong>Plan Name:</strong> {{ plan.planName }}</p>
+          <p><strong>Location:</strong> {{ plan.location }}</p>
+          <p><strong>Description:</strong> {{ plan.description }}</p>
+          <div class="price-row">
+            <p><strong>Price:</strong> {{ plan.price | currency }}</p>
+            <button mat-icon-button (click)="openSubscribeDialog(plan)">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+  <div *ngIf="searchPerformed && searchResults.length === 0">
+    <p>No search results found.</p>
+  </div>
+</div>
+
+<!-- Add this HTML inside your existing component's template -->
+<ng-template #subscribeDialog let-dialogRef="dialogRef">
+  <div class="dialog-container">
+    <h1 mat-dialog-title>Subscribe to Plan</h1>
+    <div mat-dialog-content>
+      <p><strong>Plan Name:</strong> {{ dialogData.planName }}</p>
+      <p><strong>Location:</strong> {{ dialogData.location }}</p>
+      <p><strong>Price:</strong> {{ dialogData.price | currency }}</p>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Required From</mat-label>
+        <input matInput [matDatepicker]="fromPicker" [(ngModel)]="dialogData.requiredFrom" [min]="minDate">
+        <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+        <mat-datepicker #fromPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Required To</mat-label>
+        <input matInput [matDatepicker]="toPicker" [(ngModel)]="dialogData.requiredTo" [min]="dialogData.requiredFrom">
+        <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+        <mat-datepicker #toPicker></mat-datepicker>
+      </mat-form-field>
+
+      <div>
+        <mat-checkbox class="custom-checkbox" [(ngModel)]="dialogData.autoTerminated">Auto Terminated</mat-checkbox>
+      </div>
+      <div>
+        <mat-checkbox class="custom-checkbox" [(ngModel)]="dialogData.alertRequired">Alert Required</mat-checkbox>
+      </div>
+    </div>
+    <div mat-dialog-action class="dialog-actions">
+      <button mat-button class="subscribe-button" (click)="onSubscribe(dialogRef)">Subscribe</button>
+      <button mat-button class="cancel-button" (click)="dialogRef.close()">Cancel</button>
+    </div>
+  </div>
+</ng-template>

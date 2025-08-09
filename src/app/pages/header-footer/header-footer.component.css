@@ -1,0 +1,76 @@
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #6ba34a;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .app-header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #ffffff;
+  }
+  
+  .profile-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .profile-icon button {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .profile-menu {
+    position: absolute;
+    top: 50px; /* Adjust this value if needed */
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+  }
+  
+  .profile-menu p {
+    margin: 0 0 10px;
+  }
+  
+  .profile-menu button {
+    background: #6ba34a;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  
+  .app-footer {
+    text-align: center;
+    padding: 10px 0;
+    background-color: #3b9109;
+    color: #ffffff;
+    border-top: 1px solid #ddd;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+  }
+  /* layout.component.css or global styles.css */
+  .navbar-nav .nav-link.active {
+    position: relative;
+    color: #2c2f32; 
+    font-weight: bold;
+  }
+  
+  .navbar-nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px; 
+    width: 100%;
+    height: 2px;
+    background-color: #21272d; 
+  }

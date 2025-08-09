@@ -1,0 +1,94 @@
+/* Styling for the card container */
+.card {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+  }
+  
+  /* Styling for the heading */
+  h2 {
+    text-align: center;
+    color: #24ad36;
+    font-weight: bold;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-family: 'Arial', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  /* Styling for form labels */
+  label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+  }
+  
+  /* Styling for form inputs */
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+  }
+  
+  /* Focus effect for inputs */
+  input[type="text"]:focus,
+  input[type="password"]:focus {
+    border-color: #129537;
+    outline: none;
+  }
+  
+  /* Styling for the submit button */
+  button[type="button"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #1d914b;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: 10px;
+  }
+  
+  /* Hover effect for the submit button */
+  button[type="button"]:hover {
+    background-color: #095211;
+  }
+  
+  /* Error message styling */
+  .invalid-feedback {
+    color: #d9534f;
+    font-size: 14px;
+    margin-top: -15px;
+    margin-bottom: 15px;
+  }
+  
+  /* Invalid input styling */
+  .is-invalid {
+    border-color: #d9534f;
+  }
+  
+  /* Styling for the register link */
+  .register-link {
+    text-align: center;
+    margin-top: 20px;
+  }
+  
+  .register-link a {
+    color: #007bff;
+    text-decoration: none;
+  }
+  
+  .register-link a:hover {
+    text-decoration: underline;
+  }

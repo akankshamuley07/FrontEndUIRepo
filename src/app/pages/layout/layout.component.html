@@ -1,0 +1,35 @@
+<header class="app-header">
+  <h1>Power Consumer Management System</h1>
+  <div class="profile-icon">
+    <button mat-icon-button (click)="toggleProfileMenu()">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <div *ngIf="isProfileMenuVisible" class="profile-menu">
+      <p>{{ username }}</p>
+      <button (click)="logout()">Logout</button>
+    </div>
+  </div>
+</header>
+
+<nav class="navbar navbar-expand-sm bg-light">
+  <div class="container-fluid">
+    <!-- Links -->
+    <ul class="navbar-nav w-100 justify-content-between">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/plans" routerLinkActive="active">Plans</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/approve/rejecteUser" routerLinkActive="active">Approve New Registrations</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/approve/rejectPlans" routerLinkActive="active">Approve Requested Plans</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+
+<footer class="app-footer">
+  All rights reserved
+</footer>

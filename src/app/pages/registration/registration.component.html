@@ -1,0 +1,85 @@
+<div class="reg-form">
+  <div class="form-wrapper">
+    <h2>Registration Form</h2>
+    <hr>
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="registration-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Full Name</mat-label>
+          <input matInput type="text" id="fullName" formControlName="fullName" required class="input-wrapper">
+          <mat-error *ngIf="registrationForm.get('fullName')?.invalid && registrationForm.get('fullName')?.touched">
+            Full Name is required.
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" id="mailId" formControlName="mailId" required>
+          <mat-error *ngIf="registrationForm.get('mailId')?.invalid && registrationForm.get('mailId')?.touched">
+            Valid Email is required.
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Phone Number</mat-label>
+          <input matInput type="text" id="phoneNumber" formControlName="phoneNumber" required>
+          <mat-error
+            *ngIf="registrationForm.get('phoneNumber')?.invalid && registrationForm.get('phoneNumber')?.touched">
+            Phone Number is required and must be in the format (000)-000-0000.
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>SSN</mat-label>
+          <input matInput type="text" id="ssn" formControlName="ssn" required>
+          <mat-error *ngIf="registrationForm.get('ssn')?.invalid && registrationForm.get('ssn')?.touched">
+            SSN is required.
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Address Line 1</mat-label>
+          <input matInput type="text" id="addressLine1" formControlName="addressLine1" required>
+          <mat-error
+            *ngIf="registrationForm.get('addressLine1')?.invalid && registrationForm.get('addressLine1')?.touched">
+            Address Line 1 is required.
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Address Line 2</mat-label>
+          <input matInput type="text" id="addressLine2" formControlName="addressLine2">
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Zipcode</mat-label>
+          <input matInput type="text" id="zipcode" formControlName="zipcode" required>
+          <mat-error *ngIf="registrationForm.get('zipcode')?.invalid && registrationForm.get('zipcode')?.touched">
+            Zipcode is required.
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" id="password" formControlName="password" required>
+          <mat-error *ngIf="registrationForm.get('password')?.invalid && registrationForm.get('password')?.touched">
+            Password is required.
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Confirm Password</mat-label>
+          <input matInput type="password" id="confirmPassword" formControlName="confirmPassword" required>
+          <mat-error
+            *ngIf="registrationForm.get('confirmPassword')?.invalid && registrationForm.get('confirmPassword')?.touched">
+            Confirm Password is required.
+          </mat-error>
+        </mat-form-field>
+        <div class="button-group">
+          <button mat-button type="submit" class="btn-register">Register</button>
+          <button mat-button type="button" class="btn-reset" (click)="navigateToLogin()">Login</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

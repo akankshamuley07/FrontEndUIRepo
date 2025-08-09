@@ -1,0 +1,23 @@
+<div class="card">
+    <h2>Login Form</h2>
+    <form [formGroup]="loginForm">
+      <div>
+        <label for="userName">Username:</label>
+        <input id="userName" formControlName="userName" type="text" [ngClass]="{'is-invalid': loginForm.get('userName')?.invalid && loginForm.get('userName')?.touched}">
+        <div *ngIf="loginForm.get('userName')?.invalid && loginForm.get('userName')?.touched" class="invalid-feedback">
+          Username is required.
+        </div>
+      </div>
+      <div>
+        <label for="password">Password:</label>
+        <input id="password" formControlName="password" type="password" [ngClass]="{'is-invalid': loginForm.get('password')?.invalid && loginForm.get('password')?.touched}">
+        <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="invalid-feedback">
+          Password is required.
+        </div>
+      </div>
+      <button type="button" (click)="onLogin()">Login</button>
+      <div class="register-link">
+        <p>Don't have an account? <a routerLink="/register">Register here</a></p>
+      </div>
+    </form>
+  </div>
